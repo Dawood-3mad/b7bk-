@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#210713" />
+  <title>بحبك يرحومتي ♥</title>
+  <style>
+    /* ====== ألوان الموقع: تقدر تغيّرها من هنا ====== */
+    :root {
+      --bg: #18050e;
+      --wine: #3b0d20;
+      --wine-light: #641b38;
+      --gold: #e8c98d;
+      --cream: #fff5e9;
+      --muted: #cbb9bf;
+      --line: rgba(232, 201, 141, .25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--cream); background:
+        radial-gradient(ellipse at 50% 0%, #4a1028 0%, transparent 48%),
+        linear-gradient(180deg, #210713, #12040a 75%);
+      font-family: "Tahoma", "Arial", sans-serif; overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    .hidden { display: none !important; }
+    .stars, .stars::before, .stars::after {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, #fff8e9 50%, transparent 60%),
+        radial-gradient(1px 1px at 75% 25%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 42% 72%, #e8c98d 50%, transparent 60%),
+        radial-gradient(1px 1px at 88% 81%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 22% 89%, #fff 50%, transparent 60%);
+      background-size: 310px 310px; opacity: .55;
+      animation: twinkle 7s ease-in-out infinite alternate;
+    }
+    .stars::before, .stars::after { content: ""; animation-duration: 11s; transform: translate(90px, 40px); opacity: .35; }
+    .stars::after { transform: translate(-65px, 100px); animation-duration: 13s; }
+    @keyframes twinkle { from { opacity: .2; } to { opacity: .75; } }
+    .screen { position: relative; z-index: 1; }
+    .login {
+      min-height: 100svh; display: grid; place-items: center; padding: 24px;
+    }
+    .login-card {
+      width: min(440px, 100%); text-align: center; padding: 42px 26px;
+      border: 1px solid var(--line); border-radius: 25px;
+      background: rgba(48, 10, 27, .82); box-shadow: 0 25px 80px #0008;
+      backdrop-filter: blur(12px);
+    }
+    .lock { font-size: 42px; margin-bottom: 12px; }
+    .eyebrow { color: var(--gold); letter-spacing: 3px; font-size: 12px; }
+    h1, h2, h3, p { margin-top: 0; }
+    .login h1 { font-size: clamp(30px, 8vw, 43px); margin: 12px 0; }
+    .login p { color: var(--muted); line-height: 1.9; }
+    .password-row { display: flex; gap: 9px; margin-top: 25px; }
+    input {
+      min-width: 0; flex: 1; border: 1px solid var(--line); outline: none;
+      background: #17050d; color: white; border-radius: 12px; padding: 14px;
+      text-align: center; letter-spacing: 3px;
+    }
+    input:focus { border-color: var(--gold); }
+    input[type="date"] { direction: ltr; letter-spacing: normal; color-scheme: dark; }
+    .date-hint { font-size: 13px; margin: 12px 0 0; color: var(--gold) !important; }
+    .btn {
+      border: 0; border-radius: 12px; padding: 13px 19px; cursor: pointer;
+      color: #2b0b18; font-weight: bold; background: linear-gradient(135deg, #f2dba9, #c99b59);
+      transition: transform .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .error { color: #ff9eaa !important; min-height: 24px; margin: 12px 0 0; font-size: 13px; }
+    header {
+      position: sticky; top: 0; z-index: 5; padding: 14px 5%;
+      display: flex; justify-content: space-between; align-items: center; gap: 15px;
+      background: rgba(24, 5, 14, .82); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .brand { color: var(--gold); font-weight: bold; font-size: 18px; white-space: nowrap; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--cream); text-decoration: none; font-size: 13px; opacity: .85; }
+    nav a:hover { color: var(--gold); }
+    .hero { min-height: 76svh; display: grid; place-items: center; text-align: center; padding: 70px 20px 55px; }
+    .hero-inner { max-width: 760px; }
+    .hero .big-year { color: var(--gold); font:  clamp(64px, 15vw, 130px)/1 Georgia, serif; letter-spacing: 5px; margin: 20px 0 10px; }
+    .hero h1 { font-size: clamp(28px, 6vw, 48px); margin: 12px 0; }
+    .hero p { color: var(--muted); line-height: 2; font-size: 17px; }
+    .names { color: var(--gold); font-size: 20px; margin: 20px 0; }
+    .scroll { color: var(--gold); margin-top: 28px; font-size: 13px; }
+    section { padding: 65px 6%; max-width: 1100px; margin: auto; }
+    .section-title { text-align: center; margin-bottom: 35px; }
+    .section-title h2 { color: var(--gold); font-size: clamp(25px, 5vw, 34px); margin-bottom: 10px; }
+    .section-title p { color: var(--muted); line-height: 1.8; }
+    .timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .event, .memory, .letter, .count-card {
+      border: 1px solid var(--line); background: linear-gradient(145deg, rgba(87, 20, 47, .62), rgba(35, 7, 20, .8));
+      border-radius: 20px; padding: 25px; box-shadow: 0 14px 35px #0002;
+    }
+    .event .date { color: var(--gold); font: 28px Georgia, serif; direction: ltr; text-align: right; }
+    .event h3 { margin: 13px 0 8px; }
+    .event p, .memory p, .letter p { color: var(--muted); line-height: 2; margin-bottom: 0; }
+    .memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    /* الكروت دي بديل الصور الحقيقية: غيّر العنوان والكلام داخل كل كارت */
+    .memory-art {
+      height: 150px; border-radius: 14px; margin-bottom: 18px; display: grid; place-items: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(238,207,153,.23), transparent 35%),
+        linear-gradient(145deg, #762747, #260916);
+      border: 1px solid rgba(232,201,141,.2); color: var(--gold); font: 38px Georgia, serif;
+    }
+    .memory:nth-child(2) .memory-art { background: radial-gradient(circle at 70% 30%, #b77c80, transparent 30%), linear-gradient(145deg,#45172d,#180610); }
+    .memory:nth-child(3) .memory-art { background: radial-gradient(circle at 35% 60%, #b18a55, transparent 30%), linear-gradient(145deg,#5c2335,#1c0711); }
+    .memory h3 { margin-bottom: 8px; }
+    .letter { max-width: 780px; margin: auto; padding: clamp(25px, 6vw, 50px); text-align: center; background: var(--cream); color: #45172b; }
+    .letter h2 { color: #7a2947; }
+    .letter p { color: #513b42; font-size: 18px; }
+    .letter .signature { color: #7a2947; margin-top: 25px; font-weight: bold; }
+    .count-wrap { text-align: center; }
+    .countdown { display: grid; grid-template-columns: repeat(4, minmax(60px, 105px)); justify-content: center; gap: 12px; direction: rtl; margin: 30px 0; }
+    .unit { padding: 18px 8px; border: 1px solid var(--line); border-radius: 14px; background: #4a142b99; }
+    .unit strong { display: block; color: var(--gold); font: 34px Georgia, serif; direction: ltr; }
+    .unit span { color: var(--muted); font-size: 12px; }
+    footer { text-align: center; padding: 35px 15px 45px; color: var(--muted); border-top: 1px solid var(--line); font-size: 13px; }
+    .heart { color: #e77b91; }
+    @media (max-width: 700px) {
+      header { align-items: flex-start; flex-direction: column; }
+      nav { gap: 13px; }
+      .timeline { grid-template-columns: 1fr; }
+      .memory-grid { grid-template-columns: 1fr; }
+      .memory-art { height: 125px; }
+      .password-row { flex-direction: column; }
+      .hero { min-height: 70svh; }
+      section { padding: 52px 5%; }
+    }
+
+    /* ====== إضافات الحركة والتأثيرات — بدون تغيير القالب أو المحتوى ====== */
+    :root { --motion-ease: cubic-bezier(.2,.75,.25,1); }
+    body::before {
+      content: ""; position: fixed; inset: -25%; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle at 18% 35%, rgba(232,201,141,.07), transparent 24%),
+                  radial-gradient(circle at 82% 68%, rgba(180,65,105,.10), transparent 28%);
+      animation: ambientGlow 16s ease-in-out infinite alternate;
+    }
+    @keyframes ambientGlow {
+      from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+      to { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
+    }
+    .login-card {
+      animation: loginArrive .9s var(--motion-ease) both;
+      transition: border-color .35s, box-shadow .35s, transform .35s;
+    }
+    .login-card:hover {
+      border-color: rgba(232,201,141,.55);
+      box-shadow: 0 28px 90px #0009, 0 0 35px rgba(232,201,141,.08);
+      transform: translateY(-3px);
+    }
+    @keyframes loginArrive {
+      from { opacity: 0; transform: translateY(28px) scale(.97); filter: blur(7px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .lock { display: inline-block; animation: heartFloat 3s ease-in-out infinite; }
+    @keyframes heartFloat { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-7px) rotate(5deg); } }
+    .btn { position: relative; overflow: hidden; }
+    .btn::after {
+      content: ""; position: absolute; top: -60%; left: -70%; width: 45%; height: 220%;
+      background: rgba(255,255,255,.35); transform: rotate(25deg); transition: left .65s ease;
+    }
+    .btn:hover::after { left: 130%; }
+    #site.site-enter { animation: siteAppear 1s var(--motion-ease) both; }
+    @keyframes siteAppear {
+      from { opacity: 0; transform: translateY(12px); filter: blur(5px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .hero-inner > * { animation: heroText .8s var(--motion-ease) both; }
+    .hero-inner > *:nth-child(1) { animation-delay: .12s; }
+    .hero-inner > *:nth-child(2) { animation-delay: .24s; }
+    .hero-inner > *:nth-child(3) { animation-delay: .36s; }
+    .hero-inner > *:nth-child(4) { animation-delay: .48s; }
+    .hero-inner > *:nth-child(5) { animation-delay: .60s; }
+    @keyframes heroText {
+      from { opacity: 0; transform: translateY(22px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .scroll { animation: scrollHint 2s ease-in-out infinite; }
+    @keyframes scrollHint { 0%,100% { transform: translateY(0); opacity: .75; } 50% { transform: translateY(6px); opacity: 1; } }
+    .reveal {
+      opacity: 0; transform: translateY(34px) scale(.985);
+      filter: blur(5px);
+      transition: opacity .8s var(--motion-ease), transform .8s var(--motion-ease), filter .8s var(--motion-ease);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .event, .memory, .letter, .count-card, .unit {
+      transition: transform .35s var(--motion-ease), box-shadow .35s, border-color .35s;
+    }
+    .event:hover, .memory:hover, .unit:hover {
+      transform: translateY(-6px);
+      border-color: rgba(232,201,141,.55);
+      box-shadow: 0 20px 45px rgba(0,0,0,.25), 0 0 22px rgba(232,201,141,.06);
+    }
+    .memory-art { transition: transform .55s var(--motion-ease), filter .55s; }
+    .memory:hover .memory-art { transform: scale(1.025); filter: brightness(1.13); }
+    .letter { transition: box-shadow .4s, transform .4s; }
+    .letter.is-visible { box-shadow: 0 20px 65px rgba(0,0,0,.22), 0 0 35px rgba(232,201,141,.09); }
+    header { transition: background .3s, box-shadow .3s; }
+    header.scrolled { box-shadow: 0 8px 30px rgba(0,0,0,.22); background: rgba(24,5,14,.94); }
+    .heart { display: inline-block; animation: heartBeat 2.2s ease-in-out infinite; transform-origin: center; }
+    @keyframes heartBeat { 0%, 35%, 100% { transform: scale(1); } 8%, 20% { transform: scale(1.13); } }
+    .reading-progress {
+      position: fixed; top: 0; right: 0; height: 3px; width: 0;
+      z-index: 20; pointer-events: none;
+      background: linear-gradient(90deg, #c99b59, #fff0c9);
+      box-shadow: 0 0 12px rgba(232,201,141,.55);
+    }
+
+    /* ====== ألبوم الصور المتكدّسة ====== */
+    .photo-album-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 8px 0 18px;
+    }
+    .photo-stack {
+      position: relative; width: min(310px, 78vw); height: 390px;
+      perspective: 1000px; isolation: isolate; touch-action: manipulation;
+    }
+    .photo-card {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      padding: 11px 11px 42px; border: 1px solid rgba(232,201,141,.65);
+      border-radius: 9px; background: #fff8ed; color: #4a142b;
+      box-shadow: 0 18px 45px rgba(0,0,0,.42), 0 0 18px rgba(232,201,141,.10);
+      cursor: pointer; overflow: hidden;
+      transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .45s, box-shadow .35s;
+      transform-origin: 50% 85%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .photo-card:nth-child(1) { z-index: 6; transform: rotate(-2deg) translateY(0); }
+    .photo-card:nth-child(2) { z-index: 5; transform: rotate(3deg) translate(5px, 5px) scale(.985); }
+    .photo-card:nth-child(3) { z-index: 4; transform: rotate(-5deg) translate(-5px, 9px) scale(.97); }
+    .photo-card:nth-child(4) { z-index: 3; transform: rotate(6deg) translate(7px, 13px) scale(.955); }
+    .photo-card:nth-child(5) { z-index: 2; transform: rotate(-8deg) translate(-7px, 16px) scale(.94); }
+    .photo-card:nth-child(6) { z-index: 2; transform: rotate(9deg) translate(8px, 19px) scale(.925); }
+    .photo-card:nth-child(7) { z-index: 1; transform: rotate(-10deg) translate(-9px, 22px) scale(.91); }
+    .photo-card img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      border-radius: 3px; background: linear-gradient(145deg,#6a2943,#250b18);
+    }
+    .photo-placeholder {
+      display: none; position: absolute; inset: 11px 11px 42px;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 20px; border-radius: 3px; color: var(--gold);
+      background: radial-gradient(circle at 50% 35%, #8c4560, transparent 45%), linear-gradient(145deg,#45172d,#180610);
+      font-size: 17px; line-height: 1.8;
+    }
+    .photo-card img.image-missing { display: none; }
+    .photo-card img.image-missing + .photo-placeholder { display: flex; }
+    .photo-number {
+      position: absolute; bottom: 12px; left: 0; right: 0;
+      color: #6a2943; font: 13px Georgia, serif; letter-spacing: 3px;
+      text-align: center;
+    }
+    .photo-card.is-moving {
+      transform: translate(125%, -12px) rotate(20deg) !important;
+      opacity: 0; pointer-events: none; z-index: 10;
+    }
+    .photo-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+    .photo-card:hover { box-shadow: 0 24px 55px rgba(0,0,0,.5), 0 0 25px rgba(232,201,141,.2); }
+    .album-hint { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 700px) {
+      .photo-stack { width: min(275px, 76vw); height: 350px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; filter: none; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <!-- شاشة الدخول: اختاري تاريخ أول يوم اتكلمتوا فيه -->
+  <main id="loginScreen" class="screen login">
+    <div class="login-card">
+      <div class="lock">♡</div>
+      <div class="eyebrow">FROM ME TO YOU</div>
+      <h1>بحبك يرحومتي <span class="heart">♥</span></h1>
+      <p>عملتلك الويبسايت دا ويارب يعجبك<br>يا أحلى حاجة في حياتي وكل حياتي.</p>
+      <p class="date-hint">الباسورد هو تاريخ أول يوم اتكلمنا فيه 📅</p>
+      <form id="loginForm" class="password-row">
+        <input id="dateInput" type="date" aria-label="تاريخ أول يوم اتكلمنا فيه" required />
+        <button class="btn" type="submit">دخول</button>
+      </form>
+      <p id="loginError" class="error"></p>
+    </div>
+  </main>
+
+  <!-- الموقع كله بيظهر بعد إدخال كلمة السر -->
+  <div id="site" class="screen hidden">
+    <header>
+      <div class="brand">داوود <span class="heart">♥</span> نور عينه</div>
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#story">أيامنا</a>
+        <a href="#memories">ذكرياتك معايا</a>
+        <a href="#photo-album">صورك</a>
+        <a href="#letter">رسالة</a>
+        <a href="#countdown">العد التنازلي</a>
+      </nav>
+    </header>
+
+    <div id="home" class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">JUST FOR YOU</div>
+        <div class="big-year">2027</div>
+        <h1>بحبك يرحومتي</h1>
+        <div class="names">داوود <span class="heart">♥</span> رحومتي</div>
+        <!-- عدّل الجملة دي لو حابب تغيّر الترحيب -->
+        <p>عملتلك الويبسايت دا ويارب يعجبك يا أحلى حاجة في حياتي وكل حياتي.</p>
+        <div class="scroll">انزلي شوية ينور عيني ♥ ↓</div>
+      </div>
+    </div>
+
+    <section id="story">
+      <div class="section-title">
+        <div class="eyebrow">I STILL REMEMBER</div>
+        <h2>فاكرة أول يوم بينا؟</h2>
+        <p>أنا عمري ما هنسى اليومين دول، وكل مرة بفتكرهم بحمد ربنا إنك بقيتي في حياتي.</p>
+      </div>
+      <div class="timeline">
+        <article class="event">
+          <div class="date">18 / 01 / 2025</div>
+          <h3>اليوم اللي عرفنا بعض فيه</h3>
+          <!-- عدّل وصف أول تعارف من هنا -->
+          <p>كان يوم عادي وكنت داخل اذاكر المنادى بس الحمدلله ع التعفن الدماغي اللي خلاني ادخل ع الكومنتات،
+ومن ساعتها وانا حياتي اتغيرت 180 درجه وبقيت للاسف بكلم مزتي</p>
+        </article>
+        <article class="event">
+          <div class="date">11 / 04 / 2026</div>
+          <h3>اليوم اللي بقيتي فيه حبيبتي</h3>
+          <!-- عدّل وصف يوم الارتباط من هنا -->
+          <p>كنا بنتكلم عادي وكنت حاسس انك مش هتوافقي اننا نرتبط اصلا وهتبلكيني بس الحمدلله طلعتي موافقه يعني واتسترت،
+ومن ساعتها وانا بعشقك مش بحبك بس 😍</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="section-title">
+        <div class="eyebrow">MY FAVORITE THOUGHTS</div>
+        <h2>حاجات بحب أفتكرها معاكي</h2>
+        <p>يمكن مفيش صور لينا هنا، بس في كلام كتير جوايا حابب أقولهولك.</p>
+      </div>
+      <div class="memory-grid">
+        <article class="memory">
+          <div class="memory-art">01 ✦</div>
+          <h3>كومنتات اليوتيوب</h3>
+          <!-- غيّر عنوان ووصف الكارت الأول -->
+          <p>تخيلي ان كومنت يوتيوب بقا سبب اننا سوا دلوقتي وبحبك بالطريقه دي</p>
+        </article>
+        <article class="memory">
+          <div class="memory-art">♡</div>
+          <h3>وجودك في يومي</h3>
+          <!-- غيّر عنوان ووصف الكارت التاني -->
+          <p>اكتر حاجه بحبها فيكي هي اني مش محتاج ابهرك عشان نفضل مع بعض. دايما بتعامل ع طبيعتي وعمري م تصنعت حاجه ولا كدبت او ألفت حوار عشان اعجبك</p>
+        </article>
+        <article class="memory">
+          <div class="memory-art">∞</div>
+          <h3>سنه جديده سوا</h3>
+          <!-- غيّر عنوان ووصف الكارت التالت -->
+          <p>دي هتبقى بداية تالت سنه لينا مع بعض ( 2025,2026,2027 ) وان شاء الله مش اخر سنه ينور عيني</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section id="photo-album">
+      <div class="section-title">
+        <div class="eyebrow">A LITTLE PHOTO ALBUM</div>
+        <h2>صورك اللي مش بتفارق بالي</h2>
+        <p>دوسي على الصورة اللي فوق عشان ترجع لورا وتظهر اللي بعدها ♥</p>
+      </div>
+
+      <div class="photo-album-wrap">
+        <div class="photo-stack" id="photoStack" aria-label="ألبوم الصور">
+          <button class="photo-card" type="button" aria-label="الصورة الأولى">
+            <img src="images/photo1.jpeg" alt="صورة من الألبوم">
+            <span class="photo-placeholder">حطي الصورة الأولى هنا ♥</span>
+            <span class="photo-number">01</span>
+          </button>
+          <button class="photo-card" type="button" aria-label="الصورة الثانية">
+            <img src="images/photo2.jpeg" alt="صورة من الألبوم">
+            <span class="photo-placeholder">حطي الصورة الثانية هنا ♥</span>
+            <span class="photo-number">02</span>
+          </button>
+          <button class="photo-card" type="button" aria-label="الصورة الثالثة">
+            <img src="images/photo3.jpeg" alt="صورة من الألبوم">
+            <span class="photo-placeholder">حطي الصورة الثالثة هنا ♥</span>
+            <span class="photo-number">03</span>
+          </button>
+          <button class="photo-card" type="button" aria-label="الصورة الرابعة">
+            <img src="images/photo4.jpeg" alt="صورة من الألبوم">
+            <span class="photo-placeholder">حطي الصورة الرابعة هنا ♥</span>
+            <span class="photo-number">04</span>
+          </button>
+          <button class="photo-card" type="button" aria-label="الصورة الخامسة">
+            <img src="images/photo5.jpeg" alt="صورة من الألبوم">
+            <span class="photo-placeholder">حطي الصورة الخامسة هنا ♥</span>
+            <span class="photo-number">05</span>
+          </button>
+          <button class="photo-card" type="button" aria-label="الصورة السادسة">
+            <img src="images/photo6.jpeg" alt="صورة من الألبوم">
+            <span class="photo-placeholder">حطي الصورة السادسة هنا ♥</span>
+            <span class="photo-number">06</span>
+          </button>
+          <button class="photo-card" type="button" aria-label="الصورة السابعة">
+            <img src="images/photo7.jpeg" alt="صورة من الألبوم">
+            <span class="photo-placeholder">حطي الصورة السابعة هنا ♥</span>
+            <span class="photo-number">07</span>
+          </button>
+        </div>
+        <div class="album-hint"><span class="heart">♥</span> اضغطي على الصورة للتقليب</div>
+      </div>
+    </section>
+
+    <section id="letter">
+      <div class="section-title">
+        <div class="eyebrow">FROM MY HEART</div>
+        <h2>كل الكلام ده ليكي إنتِ</h2>
+      </div>
+      <div class="letter">
+        <h2>يرحومتي،</h2>
+        <!-- دي رسالتك ليها؛ تقدر تعدّل الكلام من هنا -->
+        <p>
+          رحومتي، أحلى حاجة حصلتلي في حياتي، ربنا يخليكي ليا يا نور عيني،
+          وتفضلي دايمًا موجودة جنبي ومنورة دنيتي كدا.
+          مهما فضلت أتكلم مش هعرف أعبر برضه عن كل اللي جوايا،
+          بس كل اللي أقدر أقوله إني بحبك قوي، وعمري ما أقدر أستغنى عنك
+          أو حتى أتخيل حياتي من غيرك.
+          <br><br>
+          بحبك يحياتي كلها❤️
+        </p>
+      </div>
+    </section>
+
+    <section id="countdown" class="count-wrap">
+      <div class="section-title">
+        <div class="eyebrow">A NEW YEAR WITH YOU IN MY HEART</div>
+        <h2>مستني سنتنا التالته سوا يروحي</h2>
+        <p>يارب تكون سنتنا احنا سوا ونحقق كل حاجه نفسنا فيها وتجيبي مجموع حلو كدا يشرفنا</p>
+      </div>
+      <div class="countdown">
+        <div class="unit"><strong id="days">00</strong><span>يوم</span></div>
+        <div class="unit"><strong id="hours">00</strong><span>ساعة</span></div>
+        <div class="unit"><strong id="minutes">00</strong><span>دقيقة</span></div>
+        <div class="unit"><strong id="seconds">00</strong><span>ثانية</span></div>
+      </div>
+      <p id="countMessage" style="color:var(--gold)">كل سنة وإنتِ رحومتي وبتاعتي انا وبس، ويارب أشوفك دايمًا مبسوطة ✨</p>
+    </section>
+
+    <footer>
+      اتعمل بكل حب عشانك ينور عيني <span class="heart">♥</span><br>
+      <span id="footerYear"></span>
+    </footer>
+  </div>
+
+  <script>
+    // ====== إعدادات سهلة التعديل ======
+    const FIRST_CHAT_DATE = "2025-01-18"; // اكتب التاريخ الحقيقي هنا، مثال: 2026-12-23
+    const NEW_YEAR_TARGET = new Date(2027, 0, 1, 0, 0, 0); // موعد بداية 2027 حسب توقيت الجهاز
+
+    // التحقق من كلمة السر وإظهار الموقع
+    const loginForm = document.getElementById("loginForm");
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const selectedDate = document.getElementById("dateInput").value;
+      if (selectedDate === FIRST_CHAT_DATE) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        const site = document.getElementById("site");
+        site.classList.remove("hidden");
+        site.classList.add("site-enter");
+        window.scrollTo(0, 0);
+        setupScrollAnimations();
+        updateCountdown();
+      } else {
+        document.getElementById("loginError").textContent = "خخخخخ احا نسيتي ؟";
+      }
+    });
+
+    // ظهور الأقسام والكروت تدريجيًا أثناء النزول في الصفحة
+    function setupScrollAnimations() {
+      const targets = document.querySelectorAll(
+        "#story .section-title, #story .event, #memories .section-title, #memories .memory, #photo-album .section-title, #photo-album .photo-album-wrap, #letter .section-title, #letter .letter, #countdown .section-title, #countdown .unit, #countMessage, footer"
+      );
+
+      targets.forEach((element, index) => {
+        element.classList.add("reveal");
+        // اختلاف بسيط في توقيت ظهور الكروت المتجاورة
+        if (element.matches(".event, .memory, .unit")) {
+          element.style.transitionDelay = `${(index % 3) * 100}ms`;
+        }
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: "0px 0px -45px 0px" });
+
+        targets.forEach(element => observer.observe(element));
+      } else {
+        targets.forEach(element => element.classList.add("is-visible"));
+      }
+    }
+
+    // شريط رفيع يوضح مكانك أثناء التمرير
+    function updateReadingProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      document.getElementById("readingProgress").style.width = `${progress}%`;
+      const header = document.querySelector("header");
+      if (header) header.classList.toggle("scrolled", window.scrollY > 12);
+    }
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+
+    // تحديث العد التنازلي كل ثانية
+    function updateCountdown() {
+      const now = new Date();
+      const distance = NEW_YEAR_TARGET - now;
+      if (distance <= 0) {
+        document.getElementById("countMessage").textContent = "كل سنة وإنتوا طيبين! 🎉";
+        ["days", "hours", "minutes", "seconds"].forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    // الصور: لو صورة لسه مش موجودة، يظهر مكانها تنبيه بسيط بدل علامة الصورة المكسورة.
+    document.querySelectorAll(".photo-card img").forEach((img) => {
+      img.addEventListener("error", () => img.classList.add("image-missing"));
+    });
+
+    // عند الضغط على الصورة الأمامية، تتحرك لآخر الرصة وتظهر الصورة التالية.
+    const photoStack = document.getElementById("photoStack");
+    if (photoStack) {
+      photoStack.addEventListener("click", (event) => {
+        const card = event.target.closest(".photo-card");
+        if (!card || card !== photoStack.firstElementChild || card.classList.contains("is-moving")) return;
+        card.classList.add("is-moving");
+        window.setTimeout(() => {
+          card.classList.remove("is-moving");
+          photoStack.appendChild(card);
+        }, 480);
+      });
+    }
+
+    setInterval(updateCountdown, 1000);
+    document.getElementById("footerYear").textContent = "© " + new Date().getFullYear();
+  </script>
+</body>
+</html>
